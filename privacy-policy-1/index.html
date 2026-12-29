@@ -6,7 +6,7 @@
 <title>Privacy Policy — All Apps | Persue Apps LLC</title>
 <meta name="description" content="Privacy policy covering all apps published by Persue Apps LLC.">
 <link rel="canonical" href="https://persue.app/privacy-policy-1">
-<meta name="theme-color" content="#16130E">
+<meta name="theme-color" content="#fffcf6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Persue Apps LLC">
 <meta property="og:title" content="Privacy Policy — All Apps | Persue Apps LLC">
@@ -21,14 +21,13 @@
 <meta name="twitter:description" content="Privacy policy covering all apps published by Persue Apps LLC.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="site-header">
   <div class="wrap nav">
     <a class="logo" href="/">
       <span class="glyph">P</span>
@@ -45,6 +44,7 @@
     <a class="btn hdr-cta" href="/#quote"><span class="lbl">Start a project</span></a>
   </div>
 </header>
+<main id="main">
 <div class="legal-wrap"><a class="backlink" href="/">&larr; Persue Apps LLC</a><p><strong>Privacy Policy</strong></p><h1>Privacy Policy</h1><p><strong>Effective Date:</strong> April 23, 2026 · <strong>Last Updated:</strong> April 28, 2026</p><p>The short version: All apps developed by Persue Apps LLC do not collect, transmit, store, share, or sell any personal information — ever. Everything you enter stays on your device. There are no servers. There are no accounts. We see nothing. <strong>One exception applies to GameTab</strong>, which connects to third-party services to fetch game data and market prices — details in Section 4.</p><h2>1. Who We Are</h2><p>This Privacy Policy applies to all mobile applications ("Apps") developed and published by Persue Apps LLC on the Apple App Store. This includes all current and future apps published under this developer account. By using any of our Apps, you agree to the terms described below.</p><h2>2. Information We Collect</h2><p><strong>For nearly all of our Apps:</strong> We collect no information. None.</p><p>Our Apps do not collect, record, store, transmit, or process any personal data, usage data, analytics data, or any other form of information from you or your device. Specifically, we do not collect:</p><ul>
  <li>Your name, email address, or any contact information</li>
  <li>Your location, GPS data, or IP address</li>
@@ -64,9 +64,10 @@
  <li><strong>Market Pricing Data</strong> — Live market values (loose, CIB, sealed) are fetched from a third-party pricing service using the game title and platform. No personal information is included.</li>
  <li><strong>Apple StoreKit (Subscriptions &amp; Purchases)</strong> — GameTab Pro subscriptions and lifetime purchases are processed entirely by Apple. We never receive, store, or have access to your payment details, Apple ID, or billing information. Apple's privacy policy governs all transaction data: apple.com/legal/privacy.</li>
 </ul><p>Because these third-party providers may log API requests on their own infrastructure, we cannot guarantee their data practices. We encourage you to review their respective privacy policies.</p><h2>5. Notifications</h2><p>Some of our Apps use Apple's local notification system to send reminders or alerts. These notifications are generated entirely on your device and are never routed through our servers. We do not use push notifications that require a server. You can disable notifications for any of our Apps at any time in your iPhone's Settings app.</p><h2>6. Children's Privacy</h2><p>Our Apps are not directed at children under the age of 13. We do not knowingly collect any information from children. Since we collect no information from anyone — and GameTab's third-party lookups contain no personal identifiers — this requirement is satisfied by design.</p><h2>7. Data Security</h2><p>Because all of our Apps store data locally on your device and transmit nothing personally identifiable, the security of your data is protected by your device's built-in security features — including device passcode, Face ID, and Touch ID encryption provided by iOS. We encourage you to keep your device and iOS up to date.</p><h2>8. Data Deletion</h2><p>To delete all data associated with any of our Apps, simply delete that app from your iPhone. Since all data is stored only on your device, deleting the app permanently removes everything. There is no account to close, no server-side data to request deletion of, and no further steps required.</p><h2>9. Changes to This Privacy Policy</h2><p>We may update this Privacy Policy from time to time. If we make material changes, we will update the "Last Updated" date at the top of this page. This single policy covers all current and future apps published under our developer account. Continued use of any of our Apps after any changes constitutes your acceptance of the updated policy. We encourage you to review this page periodically.</p><h2>10. Apple's Standard License Agreement</h2><p>Your use of our Apps is also subject to Apple's Standard End User License Agreement, available at: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a></p><h2>Contact Us</h2><p>If you have any questions about this Privacy Policy or any of our Apps, please contact us:</p><p><strong>Developer:</strong> Persue Apps LLC <strong>Website:</strong> <a href="https://persue.app/contact">https://persue.app/contact</a></p><p>© 2026 Persue Apps LLC. All rights reserved.</p><div class="legal-index"><a href="/privacy-policy">Persue — Privacy</a><a href="/terms-of-service">Persue — Terms</a><a href="/prayer-privacy-policy">Persue Prayer — Privacy</a><a href="/prayer-terms-of-service">Persue Prayer — Terms</a></div></div>
-<footer>
+</main>
+<footer class="footer">
   <div class="wrap">
-    <div class="fg">
+    <div class="fg footer-links">
       <div>
         <div class="mark">Persue Apps LLC</div>
         <p>Custom iOS apps, websites, and spreadsheet tooling for small businesses
@@ -97,7 +98,7 @@
         <a href="/site-privacy/">Website privacy</a>
       </div>
     </div>
-    <div class="foot-legal">
+    <div class="foot-legal footer-base">
       <span>© 2026 Persue Apps LLC. All rights reserved.</span>
       <span>Springfield, Missouri</span>
     </div>
