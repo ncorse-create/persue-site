@@ -72,14 +72,15 @@
     ]
   }
   </script>
-  <script src="/assets/site.js" defer></script>
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="/assets/budget.js" type="module"></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true">P</span>Persue Apps</a>
+    <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true"></span>Persue Apps</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
       <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg>
       <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg>
@@ -113,13 +114,13 @@
         <h1 id="introduction">A calmer way <em>to budget.</em></h1>
         <p class="lead">Give every dollar a job and see what’s left at a glance. A private, zero-based budget for iPhone, iPad, and Android.</p>
         <div class="stores">
-          <a href="https://apps.apple.com/us/app/persue-budget/id6810391474" aria-label="Download Persue Budget on the App Store">
+          <a href="https://apps.apple.com/us/app/persue-budget/id6810391474" aria-label="Download on the App Store — Persue Budget">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.7 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.68zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.27z"/></svg>
-            <span><small>Download on the</small>App Store</span>
+            <span><small>Download on the</small> App Store</span>
           </a>
-          <a href="https://play.google.com/store/apps/details?id=com.persueapps.budget" aria-label="Get Persue Budget on Google Play">
+          <a href="https://play.google.com/store/apps/details?id=com.persueapps.budget" aria-label="Get it on Google Play — Persue Budget">
             <svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#3bccff" d="M1.3 1.5Q.5 2 .5 3.8v28.4q0 1.6.8 2.2L18 18Z"/><path fill="#ffcc38" d="m17.3 17.4 5.5-5.5 7.4 4.2q2.8 1.9 0 3.8l-7.4 4.2-5.5-5.5Z"/><path fill="#ff5056" d="M1.2 34.3q1.2 1.5 3.4.2l18.5-10.6-5.9-6Z"/><path fill="#36d48b" d="M1.2 1.7Q2.4.2 4.6 1.5l18.5 10.6-5.9 6Z"/></svg>
-            <span><small>Get it on</small>Google Play</span>
+            <span><small>Get it on</small> Google Play</span>
           </a>
         </div>
         <p class="mac-note"><span class="free"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg>Free to start</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#laptop"/></svg> Coming soon to Mac</p>
@@ -137,17 +138,17 @@
               <img src="/img/budget/funds.webp" alt="Savings funds with $1,800 of a $4,000 vacation goal saved" width="780" height="1688" loading="lazy" hidden>
             </div>
           </div>
-          <button class="callout food" type="button" aria-controls="app-screen" aria-pressed="false" aria-label="Preview the Groceries line, $287.52 left">
+          <button class="callout food" type="button" aria-controls="app-screen" aria-pressed="false" aria-label="Groceries $287.52 left — Preview the budget line" disabled>
             <span class="callout-art"><img src="/img/budget/cart.svg" width="32" height="32" alt=""></span>
-            <span>Groceries<strong>$287.52 <small>left</small></strong></span>
+            <span>Groceries <strong>$287.52 <small>left</small></strong></span>
             <span class="meter"></span>
           </button>
-          <button class="callout savings" type="button" aria-controls="app-screen" aria-pressed="false" aria-label="Preview savings funds, $1,800 saved for vacation">
+          <button class="callout savings" type="button" aria-controls="app-screen" aria-pressed="false" aria-label="Vacation fund $1,800 saved — Preview savings" disabled>
             <span class="callout-art">
               <svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="24"/><circle cx="27" cy="27" r="24" pathLength="100" stroke-dasharray="45 100" transform="rotate(-90 27 27)"/></svg>
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m15.9 8.5 3.6-3.7c1.2-1.2 2.5-1.7 3.2-1s.2 2-1 3.2l-3.9 3.7 1.4 9.6-2 1.8-3.4-7.8L9 18.4l.3 3.2L8 22.9l-2-4.1-4.2-2.1 1.3-1.3 3.4.4 4-4.8-7.7-3.5 1.8-2Z"/></svg>
             </span>
-            <span>Vacation fund<strong>$1,800 <small>saved</small></strong></span>
+            <span>Vacation fund <strong>$1,800 <small>saved</small></strong></span>
           </button>
         </div>
       </div>
@@ -208,16 +209,16 @@
         </div>
         <div class="bubbles" role="group" aria-label="All budget lines">
           <button class="bubble" type="button" data-line="Groceries" aria-pressed="false" disabled>
-            <img src="/img/budget/cart.svg" alt="" width="48" height="48" loading="lazy">Groceries<span class="tally">2</span>
+            <img src="/img/budget/cart.svg" alt="" width="48" height="48" loading="lazy">Groceries <span class="tally">2</span>
           </button>
           <button class="bubble" type="button" data-line="Gas" aria-pressed="false" disabled>
-            <img src="/img/budget/fuel.svg" alt="" width="48" height="48" loading="lazy">Gas<span class="tally">1</span>
+            <img src="/img/budget/fuel.svg" alt="" width="48" height="48" loading="lazy">Gas <span class="tally">1</span>
           </button>
           <button class="bubble" type="button" data-line="Dining" aria-pressed="false" disabled>
-            <img src="/img/budget/dining.svg" alt="" width="48" height="48" loading="lazy">Dining<span class="tally">1</span>
+            <img src="/img/budget/dining.svg" alt="" width="48" height="48" loading="lazy">Dining <span class="tally">1</span>
           </button>
           <button class="bubble" type="button" data-line="Household" aria-pressed="false" disabled>
-            <img src="/img/budget/bag.svg" alt="" width="48" height="48" loading="lazy">Household<span class="tally">1</span>
+            <img src="/img/budget/bag.svg" alt="" width="48" height="48" loading="lazy">Household <span class="tally">1</span>
           </button>
         </div>
         <div class="purchases" role="group" aria-label="Sample purchases">
@@ -445,13 +446,13 @@
         <h2 id="download-title">Start <em>for free.</em></h2>
         <p>Get the full budget on iPhone, iPad, or Android. If you want the extras, Solo Lifetime is a one-time purchase.</p>
         <div class="stores">
-          <a href="https://apps.apple.com/us/app/persue-budget/id6810391474" aria-label="Download Persue Budget on the App Store">
+          <a href="https://apps.apple.com/us/app/persue-budget/id6810391474" aria-label="Download on the App Store — Persue Budget">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.15.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.39 0 1.78.7 3 .72 1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.68zM14.1 5.9c.63-.77 1.06-1.83.94-2.9-.91.04-2.01.61-2.67 1.37-.59.68-1.1 1.76-.96 2.8 1.01.08 2.05-.52 2.69-1.27z"/></svg>
-            <span><small>Download on the</small>App Store</span>
+            <span><small>Download on the</small> App Store</span>
           </a>
-          <a href="https://play.google.com/store/apps/details?id=com.persueapps.budget" aria-label="Get Persue Budget on Google Play">
+          <a href="https://play.google.com/store/apps/details?id=com.persueapps.budget" aria-label="Get it on Google Play — Persue Budget">
             <svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#3bccff" d="M1.3 1.5Q.5 2 .5 3.8v28.4q0 1.6.8 2.2L18 18Z"/><path fill="#ffcc38" d="m17.3 17.4 5.5-5.5 7.4 4.2q2.8 1.9 0 3.8l-7.4 4.2-5.5-5.5Z"/><path fill="#ff5056" d="M1.2 34.3q1.2 1.5 3.4.2l18.5-10.6-5.9-6Z"/><path fill="#36d48b" d="M1.2 1.7Q2.4.2 4.6 1.5l18.5 10.6-5.9 6Z"/></svg>
-            <span><small>Get it on</small>Google Play</span>
+            <span><small>Get it on</small> Google Play</span>
           </a>
         </div>
         <p class="mac-note"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#laptop"/></svg> Coming soon to Mac</p>
@@ -628,11 +629,11 @@
         <input type="hidden" name="form-name" value="project">
         <p hidden><label>Skip this field <input name="bot-field"></label></p>
         <div class="f2">
-          <div><label for="nm">Name</label><input id="nm" name="name" type="text" required autocomplete="name"></div>
+          <div><label for="nm">Name <span aria-hidden="true">(required)</span></label><input id="nm" name="name" type="text" required autocomplete="name"></div>
           <div><label for="bz">Business</label><input id="bz" name="business" type="text" autocomplete="organization"></div>
         </div>
         <div class="f2">
-          <div><label for="em">Email</label><input id="em" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="em">Email <span aria-hidden="true">(required)</span></label><input id="em" name="email" type="email" required autocomplete="email"></div>
           <div><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
         </div>
         <div class="f2">
@@ -646,11 +647,11 @@
     </div>
   </section>
 </main>
-<footer class="footer">
+<footer id="company" class="footer">
   <div class="wrap">
     <div class="footer-links">
       <div>
-        <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true">P</span>Persue Apps</a>
+        <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true"></span>Persue Apps</a>
         <p>Independent apps by Noah Corse in Springfield, Missouri.</p>
         <a href="mailto:support@persue.app">support@persue.app</a>
       </div>

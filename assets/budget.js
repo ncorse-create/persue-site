@@ -62,11 +62,14 @@ function heroPreview() {
     paused = !paused;
     stop(paused);
   });
-  cards.forEach((card, index) => card.addEventListener("click", () => {
-    const selected = card.getAttribute("aria-pressed") === "true" ? 0 : index + 1;
-    screens.forEach((img, i) => img.hidden = i !== selected);
-    cards.forEach((btn, i) => btn.setAttribute("aria-pressed", i + 1 === selected));
-  }));
+  cards.forEach((card, index) => {
+    card.disabled = false;
+    card.addEventListener("click", () => {
+      const selected = card.getAttribute("aria-pressed") === "true" ? 0 : index + 1;
+      screens.forEach((img, i) => img.hidden = i !== selected);
+      cards.forEach((btn, i) => btn.setAttribute("aria-pressed", i + 1 === selected));
+    });
+  });
 }
 
 heroPreview();

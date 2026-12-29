@@ -16,13 +16,14 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/company.css">
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
-<script src="/assets/site.js" defer></script>
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true">P</span>Persue Apps</a>
+    <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true"></span>Persue Apps</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
       <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg>
       <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg>
@@ -124,7 +125,7 @@
   <div class="wrap">
     <div class="footer-links">
       <div>
-        <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true">P</span>Persue Apps</a>
+        <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true"></span>Persue Apps</a>
         <p>Independent apps by Noah Corse in Springfield, Missouri.</p>
         <a href="mailto:support@persue.app">support@persue.app</a>
       </div>

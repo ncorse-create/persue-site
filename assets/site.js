@@ -11,7 +11,6 @@
     menu.setAttribute("aria-expanded", "false");
   }
 
-  header.classList.add("enhanced");
   menu.addEventListener("click", () => {
     if (expanded()) closeMenu();
     else menu.setAttribute("aria-expanded", "true");
@@ -37,7 +36,7 @@
   });
 
   // Visible by default. Only animate new sections as they enter the viewport.
-  if (!("IntersectionObserver" in window)) return;
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

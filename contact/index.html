@@ -16,13 +16,14 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/company.css">
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
-<script src="/assets/site.js" defer></script>
+<script>document.documentElement.classList.add("js")</script>
+<script src="/assets/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true">P</span>Persue Apps</a>
+    <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true"></span>Persue Apps</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Menu">
       <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#menu"/></svg>
       <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#close"/></svg>
@@ -60,10 +61,10 @@
         <input type="hidden" name="form-name" value="contact">
         <p hidden><label>Skip this field <input name="bot-field"></label></p>
         <div class="f2">
-          <div><label for="cn">Name</label><input id="cn" name="name" type="text" required autocomplete="name"></div>
-          <div><label for="ce">Email</label><input id="ce" name="email" type="email" required autocomplete="email"></div>
+          <div><label for="cn">Name <span aria-hidden="true">(required)</span></label><input id="cn" name="name" type="text" required autocomplete="name"></div>
+          <div><label for="ce">Email <span aria-hidden="true">(required)</span></label><input id="ce" name="email" type="email" required autocomplete="email"></div>
         </div>
-        <div><label for="cm">Message</label><textarea id="cm" name="message" required></textarea></div>
+        <div><label for="cm">Message <span aria-hidden="true">(required)</span></label><textarea id="cm" name="message" required></textarea></div>
         <button class="btn" type="submit">Send message →</button>
         <p class="fine">Handled by Netlify Forms. <a href="/site-privacy/">Website privacy</a>.</p>
       </form>
@@ -74,7 +75,7 @@
   <div class="wrap">
     <div class="footer-links">
       <div>
-        <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true">P</span>Persue Apps</a>
+        <a class="brand" href="/" aria-label="Persue Apps home"><span aria-hidden="true"></span>Persue Apps</a>
         <p>Independent apps by Noah Corse in Springfield, Missouri.</p>
         <a href="mailto:support@persue.app">support@persue.app</a>
       </div>
