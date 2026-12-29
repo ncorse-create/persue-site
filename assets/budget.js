@@ -72,16 +72,34 @@ function heroPreview() {
 heroPreview();
 initAssignment({ scene, reduced, playbackButton });
 
-function illustratedScene(selector, description) {
-  const root = document.querySelector(selector);
+function illustratedScene(root, description) {
   const button = root.querySelector(".scene-play");
   let paused = false;
   root.classList.add("enhanced");
   const suspend = scene(root, () => playbackButton(button, !paused, description));
-  button.addEventListener("click", () => {
-    paused = !paused;
+  function setPaused(value) {
+    paused = value;
     suspend(paused);
-  });
+  }
+  button.addEventListener("click", () => setPaused(!paused));
+  return setPaused;
 }
 
-illustratedScene(".place-scene", "saved places animation");
+illustratedScene(document.querySelector(".place-scene"), "saved places animation");
+
+// The delivery is the clock for the album, so offscreen and paused scenes
+// never skip ahead. Radio buttons keep the tour usable without JavaScript.
+function cloverTour() {
+  const root = document.querySelector(".clover-tour");
+  const rooms = root.querySelector(".rooms");
+  const inputs = [...rooms.querySelectorAll("input")];
+  const setPaused = illustratedScene(root, "Clover Lane tour");
+  root.querySelector(".parcel").addEventListener("animationiteration", event => {
+    if (event.animationName !== "delivery") return;
+    const current = inputs.findIndex(input => input.checked);
+    inputs[(current + 1) % inputs.length].checked = true;
+  });
+  rooms.addEventListener("focusin", () => setPaused(true));
+  rooms.addEventListener("change", () => setPaused(true));
+}
+cloverTour();
