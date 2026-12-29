@@ -627,9 +627,7 @@
         <p class="lead">A few sentences are enough. I’ll reply the same business day to talk through the idea and whether I can help.</p>
         <a class="text-link" href="mailto:support@persue.app"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg> support@persue.app</a>
       </div>
-      <form action="/thanks/" method="POST" name="project" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="project">
-        <p hidden><label>Skip this field <input name="bot-field"></label></p>
+      <form name="project" action="mailto:support@persue.app" method="post" enctype="text/plain" data-subject="Project quote request">
         <div class="f2">
           <div><label for="nm">Name <span aria-hidden="true">(required)</span></label><input id="nm" name="name" type="text" required autocomplete="name"></div>
           <div><label for="bz">Business</label><input id="bz" name="business" type="text" autocomplete="organization"></div>
@@ -643,8 +641,8 @@
           <div><label for="bud">Rough budget</label><select id="bud" name="budget"><option>Not sure yet</option><option>Under $1,500</option><option>$1,500 - $3,000</option><option>$3,000 - $6,000</option><option>$6,000+</option><option>Monthly care plan only</option></select></div>
         </div>
         <div><label for="msg">Tell me about it</label><textarea id="msg" name="message" placeholder="We have a web app our customers love and want it on iPhone and Android…"></textarea></div>
-        <button class="btn" type="submit">Request a quote <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></button>
-        <p class="fine">Netlify Forms sends your request to my inbox. I don’t sell or share your details. <a href="/site-privacy/">Website privacy</a>.</p>
+        <button class="btn" type="submit" aria-describedby="quote-status">Open quote email <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg></button>
+        <p class="fine"><span id="quote-status" role="status">Review the draft and press Send in your email app.</span> <a href="/site-privacy/">Website privacy</a>.</p>
       </form>
     </div>
   </section>

@@ -148,7 +148,7 @@
   .faq details[open] p { animation: reveal .3s var(--ease) backwards; }
 }
 
-/* Netlify forms */
+/* Email forms */
 .quote { background: linear-gradient(118deg, #f0ebff, #f9f6ff 60%, #e4f5ee); }
 .form-layout form {
   display: grid;

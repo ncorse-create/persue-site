@@ -35,6 +35,30 @@
     if (!links.contains(event.target) && !menu.contains(event.target)) closeMenu();
   });
 
+  // Native mailto forms and direct email links also work without JavaScript.
+  const fieldLabels = {
+    name: "Name", business: "Business", email: "Email", phone: "Phone",
+    kind: "Project type", budget: "Rough budget", message: "Message"
+  };
+  document.querySelectorAll("form[data-subject]").forEach(form => {
+    const status = form.querySelector('[role="status"]');
+    const instructions = status.textContent;
+    form.addEventListener("input", () => {
+      if (status.textContent !== instructions) status.textContent = instructions;
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const lines = [];
+      for (const [key, value] of new FormData(form)) {
+        if (value) lines.push(`${fieldLabels[key]}: ${value}`);
+      }
+      const subject = encodeURIComponent(form.dataset.subject);
+      const body = encodeURIComponent(lines.join("\n").replace(/\r?\n/g, "\r\n"));
+      status.textContent = "Press Send in your email app to finish. If no draft opens, use the email address above.";
+      window.location.href = `${form.action}?subject=${subject}&body=${body}`;
+    });
+  });
+
   // Visible by default. Only animate new sections as they enter the viewport.
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const reveal = new IntersectionObserver(entries => {

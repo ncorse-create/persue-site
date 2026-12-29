@@ -70,16 +70,14 @@
         <p>Email me directly at <a href="mailto:support@persue.app">support@persue.app</a>, or use the form. I work remotely with clients across the US, Canada, Australia and the UK, and I reply the same business day.</p>
         <p>For a full project brief with budget, use the <a href="/#quote">quote form</a>.</p>
       </div>
-      <form action="/thanks/" method="POST" name="contact" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact">
-        <p hidden><label>Skip this field <input name="bot-field"></label></p>
+      <form name="contact" action="mailto:support@persue.app" method="post" enctype="text/plain" data-subject="Website contact">
         <div class="f2">
           <div><label for="cn">Name <span aria-hidden="true">(required)</span></label><input id="cn" name="name" type="text" required autocomplete="name"></div>
           <div><label for="ce">Email <span aria-hidden="true">(required)</span></label><input id="ce" name="email" type="email" required autocomplete="email"></div>
         </div>
         <div><label for="cm">Message <span aria-hidden="true">(required)</span></label><textarea id="cm" name="message" required></textarea></div>
-        <button class="btn" type="submit">Send message <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></button>
-        <p class="fine">Handled by Netlify Forms. <a href="/site-privacy/">Website privacy</a>.</p>
+        <button class="btn" type="submit" aria-describedby="contact-status">Open email draft <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#mail"/></svg></button>
+        <p class="fine"><span id="contact-status" role="status">Review the draft and press Send in your email app.</span> <a href="/site-privacy/">Website privacy</a>.</p>
       </form>
     </div>
   </section>
