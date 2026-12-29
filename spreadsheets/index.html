@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://persue.app/img/og-card.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/company.css">
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
@@ -50,13 +51,28 @@
 </header>
 <main id="main">
   <section class="section service-intro">
-    <div class="wrap rv">
-      <p class="eyebrow"><a href="/#services">Services</a> · Spreadsheets</p>
-      <h1>Make your spreadsheets <em>reliable.</em></h1>
-      <p class="lead">If you’re fixing the same workbook every week, I can trace the broken formulas, automate recurring work, or build a dedicated app for the job.</p>
-      <div class="actions">
-        <a class="btn" href="/#quote">Start a project <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
-        <a class="btn outline" href="/#faq">Common questions</a>
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow"><a href="/#services">Services</a> · Spreadsheets</p>
+        <h1>Make your spreadsheets <em>reliable.</em></h1>
+        <p class="lead">If you’re fixing the same workbook every week, I can trace the broken formulas, automate recurring work, or build a dedicated app for the job.</p>
+        <div class="actions">
+          <a class="btn" href="/#quote">Start a project <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
+          <a class="btn outline" href="/#faq">Common questions</a>
+        </div>
+      </div>
+      <div class="service-example example-sheet rv">
+        <table>
+          <caption><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#table"/></svg>Sample job costs</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Estimate</th><th scope="col">Actual</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Materials</th><td>$640</td><td>$615</td></tr>
+            <tr><th scope="row">Labor</th><td>$960</td><td>$990</td></tr>
+            <tr><th scope="row">Equipment</th><td>$250</td><td>$210</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>$1,850</td><td>$1,815</td></tr></tfoot>
+        </table>
+        <p><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg> $35 under estimate</p>
       </div>
     </div>
   </section>
@@ -67,38 +83,38 @@
         <article class="rv">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#table"/></svg>
           <h3>Bids and takeoffs</h3>
-          <p>Consistent numbers, no formula that silently stopped updating.</p>
+          <p>Update quantities or unit prices and see the total bid change with them.</p>
         </article>
         <article class="rv">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#pie"/></svg>
           <h3>Job costing</h3>
-          <p>What each job actually made, not what you hoped it made.</p>
+          <p>Compare estimates with what you spent on labor, materials, and equipment.</p>
         </article>
         <article class="rv">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#users"/></svg>
           <h3>Payroll and hours</h3>
-          <p>Cleaned up, checked, and hard to break by accident.</p>
+          <p>Check time entries and flag missing hours before you run payroll.</p>
         </article>
         <article class="rv">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#globe"/></svg>
-          <h3>Reports that build themselves</h3>
-          <p>Stop rebuilding the same summary every month.</p>
+          <h3>Monthly reports</h3>
+          <p>Refresh a recurring summary when you add the latest numbers.</p>
         </article>
         <article class="rv">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shield"/></svg>
-          <h3>Inherited-file rescue</h3>
-          <p>Somebody left and took the knowledge with them. I'll untangle it.</p>
+          <h3>Inherited workbooks</h3>
+          <p>I can trace unfamiliar formulas and document how the sheets fit together.</p>
         </article>
         <article class="rv">
           <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#phone"/></svg>
-          <h3>Or replace it with an app</h3>
-          <p>Sometimes the honest answer is a small app. I'll say which.</p>
+          <h3>From workbook to app</h3>
+          <p>Turn a shared spreadsheet into a small app your team can use in the field.</p>
         </article>
       </div>
       <div class="service-cost rv">
         <div>
           <h2>What it costs</h2>
-          <p>Most spreadsheet work is a few hundred dollars. It's often the cheapest thing on this site and the one that saves the most hours.</p>
+          <p>Most spreadsheet projects cost a few hundred dollars. Describe the task that takes up your time and I’ll quote the work before we start.</p>
         </div>
         <a class="btn" href="/#quote">Get a quote <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></a>
       </div>
