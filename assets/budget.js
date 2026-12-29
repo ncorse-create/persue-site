@@ -1,0 +1,70 @@
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Each scene owns its play state. Scrolling away or hiding the tab suspends
+// playback without clearing a visitor's pause or their choices in a demo.
+function scene(root, onChange = () => {}) {
+  let visible = !("IntersectionObserver" in window);
+  let paused = false;
+  function update() {
+    const running = visible && !document.hidden && !paused && !reduced.matches;
+    root.classList.toggle("running", running);
+    onChange(running);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(root);
+  }
+  document.addEventListener("visibilitychange", update);
+  reduced.addEventListener("change", update);
+  update();
+  return value => { paused = value; update(); };
+}
+
+function playbackButton(button, playing, description) {
+  button.hidden = reduced.matches;
+  button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + description);
+  button.querySelector("use").setAttribute("href", "/assets/icons.svg#" + (playing ? "pause" : "play"));
+}
+
+function heroPreview() {
+  const hero = document.querySelector(".harbor");
+  const cards = [...hero.querySelectorAll(".callout")];
+  const screens = hero.querySelectorAll(".screen img");
+  const pause = hero.querySelector(".hero-motion");
+  let paused = false;
+  let running = false;
+  let frame;
+
+  function move() {
+    frame = null;
+    if (!running) return;
+    const ratio = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight));
+    hero.style.setProperty("--drift", ratio * 44 + "px");
+    hero.style.setProperty("--lift", ratio * -18 + "px");
+  }
+  const stop = scene(hero, active => {
+    running = active;
+    playbackButton(pause, !paused, "hero animation");
+    if (running) move();
+    if (reduced.matches) {
+      hero.style.removeProperty("--lift");
+      hero.style.removeProperty("--drift");
+    }
+  });
+  window.addEventListener("scroll", () => {
+    if (running && !frame) frame = requestAnimationFrame(move);
+  }, { passive: true });
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    stop(paused);
+  });
+  cards.forEach((card, index) => card.addEventListener("click", () => {
+    const selected = card.getAttribute("aria-pressed") === "true" ? 0 : index + 1;
+    screens.forEach((img, i) => img.hidden = i !== selected);
+    cards.forEach((btn, i) => btn.setAttribute("aria-pressed", i + 1 === selected));
+  }));
+}
+
+heroPreview();
