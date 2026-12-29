@@ -1,3 +1,5 @@
+import { initAssignment } from "./assignment.js";
+
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Each scene owns its play state. Scrolling away or hiding the tab suspends
@@ -68,3 +70,4 @@ function heroPreview() {
 }
 
 heroPreview();
+initAssignment({ scene, reduced, playbackButton });

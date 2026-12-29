@@ -28,6 +28,7 @@
   <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <link rel="stylesheet" href="/assets/budget.css">
+  <link rel="stylesheet" href="/assets/showcase.css">
   <link rel="stylesheet" href="/assets/company.css">
   <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
   <script type="application/ld+json">
@@ -187,6 +188,76 @@
       </figure>
     </div>
   </section>
+  <section class="section assignment" id="assign" aria-labelledby="assign-title">
+    <div class="wrap split reverse">
+      <div class="copy rv">
+        <p class="eyebrow"><span class="new"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#spark"/></svg> New</span></p>
+        <h2 id="assign-title">Assign <em>by line</em></h2>
+        <p>Two grocery stops, with a coffee run in between. Sort both grocery purchases at once, right from your statement.</p>
+        <ol class="instructions">
+          <li><span><strong>Pick a budget line.</strong> Tap the Groceries bubble.</span></li>
+          <li><span><strong>Choose the purchases.</strong> Tap both markets, then Done. Watch them fly into Groceries.</span></li>
+        </ol>
+        <p>Nothing is saved until you review. You can undo each batch.</p>
+        <button type="button" class="btn try" aria-controls="sorter" hidden>Try it yourself <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></button>
+      </div>
+      <div class="sorter" id="sorter" role="group" aria-label="Assign by line example with sample purchases" data-scene>
+        <div class="sort-top">
+          <h3>Budget lines</h3>
+          <span class="remaining">0 purchases left</span>
+        </div>
+        <div class="bubbles" role="group" aria-label="All budget lines">
+          <button class="bubble" type="button" data-line="Groceries" aria-pressed="false" disabled>
+            <img src="/img/budget/cart.svg" alt="" width="48" height="48" loading="lazy">Groceries<span class="tally">2</span>
+          </button>
+          <button class="bubble" type="button" data-line="Gas" aria-pressed="false" disabled>
+            <img src="/img/budget/fuel.svg" alt="" width="48" height="48" loading="lazy">Gas<span class="tally">1</span>
+          </button>
+          <button class="bubble" type="button" data-line="Dining" aria-pressed="false" disabled>
+            <img src="/img/budget/dining.svg" alt="" width="48" height="48" loading="lazy">Dining<span class="tally">1</span>
+          </button>
+          <button class="bubble" type="button" data-line="Household" aria-pressed="false" disabled>
+            <img src="/img/budget/bag.svg" alt="" width="48" height="48" loading="lazy">Household<span class="tally">1</span>
+          </button>
+        </div>
+        <div class="purchases" role="group" aria-label="Sample purchases">
+          <button class="purchase" type="button" aria-pressed="false" disabled>
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg></span>
+            <span class="merchant">Greenway Market<small>Nov 18</small></span>
+            <span class="line-result">Groceries</span><strong>$48.60</strong>
+          </button>
+          <button class="purchase" type="button" aria-pressed="false" disabled>
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg></span>
+            <span class="merchant">Birch Café<small>Nov 18</small></span>
+            <span class="line-result">Dining</span><strong>$14.25</strong>
+          </button>
+          <button class="purchase" type="button" aria-pressed="false" disabled>
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg></span>
+            <span class="merchant">Fresh Basket<small>Nov 17</small></span>
+            <span class="line-result">Groceries</span><strong>$36.75</strong>
+          </button>
+          <button class="purchase" type="button" aria-pressed="false" disabled>
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg></span>
+            <span class="merchant">Lakeview Fuel<small>Nov 16</small></span>
+            <span class="line-result">Gas</span><strong>$41.20</strong>
+          </button>
+          <button class="purchase" type="button" aria-pressed="false" disabled>
+            <span class="tick"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#check"/></svg></span>
+            <span class="merchant">Home Supply<small>Nov 15</small></span>
+            <span class="line-result">Household</span><strong>$19.80</strong>
+          </button>
+        </div>
+        <button class="done" type="button" disabled>All purchases assigned</button>
+        <div class="sort-foot">
+          <span>Sample purchases</span>
+          <button type="button" class="undo" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#undo"/></svg>Undo</button>
+          <button type="button" class="round sort-play" aria-label="Play sorting demo" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#play"/></svg></button>
+        </div>
+        <span class="sr-only sort-status" role="status"></span>
+      </div>
+    </div>
+  </section>
+
   <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
     <div class="wrap">
       <div class="rv">
