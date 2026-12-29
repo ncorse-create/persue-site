@@ -209,7 +209,7 @@
   .sorter.running:not(.manual, .paused) .bubble[aria-pressed="true"] img { animation: pop .45s var(--ease); }
   .purchase[aria-pressed="true"] .tick, .tally:not(:empty) { animation: pop .3s var(--ease); }
   @keyframes pop { 0% { scale: .7; } 60% { scale: 1.1; } }
-  @keyframes bob { 50% { translate: 0 -4px; } }
+  @keyframes bob { 0%, 8%, 92%, 100% { translate: 0; } 42%, 58% { translate: 0 -4px; } }
 }
 
 /* Saved places. The map is an illustration and requires no location access. */
@@ -310,7 +310,8 @@
   .enhanced .notification { animation: notify var(--time) var(--ease) infinite; }
   .enhanced .alert-text span:first-child { animation: arrival var(--time) infinite; }
   .enhanced .alert-text span:last-child { animation: departure var(--time) infinite; }
-  .place-scene:not(.running) .map * { animation-play-state: paused; }
+  /* Pause both text layers on the same frame as the travel dot and banner. */
+  .place-scene.enhanced:not(.running) .map * { animation-play-state: paused; }
 
   @keyframes visit {
     0%, 100% { transform: translate(-135px,282px); }

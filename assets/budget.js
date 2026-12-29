@@ -4,7 +4,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Each scene owns its play state. Scrolling away or hiding the tab suspends
 // playback without clearing a visitor's pause or their choices in a demo.
-function scene(root, onChange = () => {}) {
+function scene(root, onChange, watch = root) {
   let visible = !("IntersectionObserver" in window);
   let paused = false;
   function update() {
@@ -16,7 +16,7 @@ function scene(root, onChange = () => {}) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       update();
-    }).observe(root);
+    }).observe(watch);
   }
   document.addEventListener("visibilitychange", update);
   reduced.addEventListener("change", update);
@@ -75,11 +75,14 @@ function heroPreview() {
 heroPreview();
 initAssignment({ scene, reduced, playbackButton });
 
-function illustratedScene(root, description) {
+function illustratedScene(root, description, watch = root) {
   const button = root.querySelector(".scene-play");
   let paused = false;
-  root.classList.add("enhanced");
-  const suspend = scene(root, () => playbackButton(button, !paused, description));
+  // Leave the complete still illustration in place until it first appears.
+  const suspend = scene(root, running => {
+    if (running) root.classList.add("enhanced");
+    playbackButton(button, !paused, description);
+  }, watch);
   function setPaused(value) {
     paused = value;
     suspend(paused);
@@ -96,7 +99,7 @@ function cloverTour() {
   const root = document.querySelector(".clover-tour");
   const rooms = root.querySelector(".rooms");
   const inputs = [...rooms.querySelectorAll("input")];
-  const setPaused = illustratedScene(root, "Clover Lane tour");
+  const setPaused = illustratedScene(root, "Clover Lane tour", root.querySelector(".album"));
   root.querySelector(".parcel").addEventListener("animationiteration", event => {
     if (event.animationName !== "delivery") return;
     const current = inputs.findIndex(input => input.checked);

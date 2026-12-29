@@ -294,11 +294,12 @@
   .meter::before { animation: draw-bar 1.6s .3s var(--ease) backwards; }
   @keyframes present { from { opacity: 0; transform: translateY(32px) rotate(-3deg); } }
   @keyframes switch-screen { from { opacity: .2; transform: scale(.97); } }
-  @keyframes afloat { 50% { translate: 0 -2.4%; } }
+  @keyframes afloat { 0%, 7%, 93%, 100% { translate: 0; } 43%, 57% { translate: 0 -2.4%; } }
   @keyframes soar { to { translate: 21% -12%; rotate: 6deg; } }
   @keyframes draw-ring { from { stroke-dasharray: 0 100; } }
   @keyframes draw-bar { from { transform: scaleX(0); } }
-  [data-scene]:not(.running) :is(.handset, .gulls, .callout) { animation-play-state: paused; }
+  [data-scene]:not(.running) :is(.handset, .gulls, .callout),
+  .callout:is(:hover, :focus-visible) { animation-play-state: paused; }
 }
 
 /* Privacy, availability and pricing */

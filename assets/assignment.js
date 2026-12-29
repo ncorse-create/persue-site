@@ -96,6 +96,8 @@ export function initAssignment({ scene, reduced, playbackButton }) {
     history.push({ line, rows: [...selected] });
     selected.clear();
     target = null;
+    // The first purchase stays in the bubble until the rest of its batch lands.
+    for (const flight of flights) flight.cancel();
     flights = [];
     render();
     if (autoplay) {
@@ -124,7 +126,7 @@ export function initAssignment({ scene, reduced, playbackButton }) {
         { transform: "translate(0,0) scale(1)", opacity: 1, zIndex: 2 },
         { transform: `translate(${x * .25}px,${y * .32}px) scale(.78)`, opacity: 1, zIndex: 2, offset: .42 },
         { transform: `translate(${x}px,${y}px) scale(.08)`, opacity: .1, zIndex: 2 }
-      ], { duration: 600, delay: index * 110, easing: "cubic-bezier(.45,0,.35,1)" });
+      ], { duration: 600, delay: index * 110, fill: "forwards", easing: "cubic-bezier(.45,0,.35,1)" });
     });
     // A reset (including a motion-preference change) cancels the whole batch.
     Promise.all(flights.map(animation => animation.finished)).then(land, () => {});
@@ -174,7 +176,8 @@ export function initAssignment({ scene, reduced, playbackButton }) {
   start.hidden = undo.hidden = false;
   start.addEventListener("click", () => {
     reset(false);
-    lines[0].focus();
+    lines[0].focus({ preventScroll: true });
+    sorter.scrollIntoView({ block: "nearest" });
   });
   play.addEventListener("click", () => {
     if (!autoplay) reset(true);
