@@ -217,7 +217,10 @@
 .places .location-note { color: var(--muted); font-size: .91rem; margin-top: 18px; line-height: 1.6; }
 .place-info { margin-top: 22px; }
 .places .place-info summary { font-size: 1.03rem; padding-block: 16px; }
-.place-info p:last-child { margin: -12px 0 18px; }
+.place-info .place-prompt { margin: -8px 0 18px; padding: 15px 18px; background: var(--light); border-radius: 16px; }
+.place-prompt strong { display: block; margin-bottom: 4px; }
+.visit-privacy { display: flex; gap: 10px; color: var(--pine); font-size: 1rem; font-weight: 620; margin-top: 20px; }
+.visit-privacy .icon { margin-top: .15em; }
 .place-scene { position: relative; }
 .map {
   position: relative;

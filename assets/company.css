@@ -144,6 +144,9 @@
 }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq p { line-height: 1.62; margin: -2px 0 24px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .faq details[open] p { animation: reveal .3s var(--ease) backwards; }
+}
 
 /* Netlify forms */
 .quote { background: linear-gradient(118deg, #f0ebff, #f9f6ff 60%, #e4f5ee); }

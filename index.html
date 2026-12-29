@@ -202,7 +202,7 @@
         <p>Nothing is saved until you review. You can undo each batch.</p>
         <button type="button" class="btn try" aria-controls="sorter" hidden>Try it yourself <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#right"/></svg></button>
       </div>
-      <div class="sorter" id="sorter" role="group" aria-label="Assign by line example with sample purchases" data-scene>
+      <div class="sorter rv" id="sorter" role="group" aria-label="Assign by line example with sample purchases" data-scene>
         <div class="sort-top">
           <h3>Budget lines</h3>
           <span class="remaining">0 purchases left</span>
@@ -269,10 +269,12 @@
         <div class="faq place-info">
           <details>
             <summary>How do place suggestions work?</summary>
-            <p>With permission, Persue Budget checks your location once when you log a purchase. After a few purchases at the same place, it can offer to remember it. You choose one place at a time and can turn suggestions off.</p>
-            <p>Visit history stays on your phone and is never sent anywhere.</p>
+            <p>With permission, Persue Budget checks your location once when you log a purchase. After a few purchases at the same place, it can offer to remember it.</p>
+            <p class="place-prompt"><strong>Remember Greenway Market?</strong> You have logged Groceries here 3 times. Want a heads up on what is left when you arrive?</p>
+            <p>You choose one place at a time and can turn suggestions off.</p>
           </details>
         </div>
+        <p class="visit-privacy"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shield"/></svg>Visit history stays on your phone and is never sent anywhere.</p>
         <p class="location-note"><strong>Android</strong> place reminders work while Persue Budget is open. On <strong>iPhone</strong>, alerts while the app is closed require the Always location permission.</p>
       </div>
 
