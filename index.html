@@ -258,6 +258,75 @@
     </div>
   </section>
 
+  <section class="section places" id="places" aria-labelledby="places-title">
+    <div class="wrap split">
+      <div class="copy rv">
+        <p class="eyebrow">Saved places</p>
+        <h2 id="places-title">See what’s left <em>when you arrive.</em></h2>
+        <p>Pin a store and pick a budget line under <strong>Spends from</strong>. When you arrive, a heads-up shows how much you have left in that line.</p>
+        <p>On iPhone, tap the alert to keep your balance on the Lock Screen until you leave. On your way out, Persue Budget can ask if you spent anything.</p>
+        <div class="faq place-info">
+          <details>
+            <summary>How do place suggestions work?</summary>
+            <p>With permission, Persue Budget checks your location once when you log a purchase. After a few purchases at the same place, it can offer to remember it. You choose one place at a time and can turn suggestions off.</p>
+            <p>Visit history stays on your phone and is never sent anywhere.</p>
+          </details>
+        </div>
+        <p class="location-note"><strong>Android</strong> place reminders work while Persue Budget is open. On <strong>iPhone</strong>, alerts while the app is closed require the Always location permission.</p>
+      </div>
+
+      <div class="place-scene rv" data-scene>
+        <div class="map" role="img" aria-label="Illustration of a shopper arriving at Greenway Market. A Persue Budget alert says, Heads up, Groceries has $142.50 left.">
+          <img class="streets" src="/img/budget/streets.svg" alt="" width="600" height="560" loading="lazy">
+          <svg class="route" viewBox="0 0 600 560" aria-hidden="true">
+            <path d="M-10 493 85 449 64 346 149 328 125 211" stroke="#fff" stroke-width="11" fill="none" stroke-linejoin="round"/>
+            <path d="M-10 493 85 449 64 346 149 328 125 211" stroke="#8163d4" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="5 10"/>
+            <g class="position-dot">
+              <circle cx="125" cy="211" r="26" fill="#7042e6" opacity=".17"/>
+              <circle cx="125" cy="211" r="12" stroke="#fff" stroke-width="5" fill="#6747ce"/>
+            </g>
+          </svg>
+          <div class="shop">
+            <div class="shop-pin">
+              <svg aria-hidden="true" viewBox="0 0 64 64">
+                <rect x="9" y="25" width="46" height="31" rx="2" fill="#fff0cf" stroke="#9a6a43" stroke-width="2"/>
+                <path d="M7 56h50" stroke="#945f43" stroke-width="3" stroke-linecap="round"/>
+                <path d="M15 10h34l10 15H5Z" fill="#ffefcf"/>
+                <path d="M15 10h7L17 25H5Zm14 0h6l3 15H26Zm13 0h7l10 15H47Z" fill="#ef7357"/>
+                <path d="M5 25c0 8 12 8 12 0Zm21 0c0 8 12 8 12 0Zm21 0c0 8 12 8 12 0Z" fill="#c84e3c"/>
+                <path d="M17 25c0 8 9 8 9 0Zm21 0c0 8 9 8 9 0Z" fill="#efcfa3"/>
+                <rect x="15" y="35" width="16" height="15" rx="1.5" fill="#8bc4bd" stroke="#436562" stroke-width="2"/>
+                <path d="M37 55V35h12v20" fill="#2e8874" stroke="#35645b" stroke-width="2"/>
+                <path d="m18 42 4-4m0 8 5-5" stroke="#fff" stroke-linecap="round" stroke-width="2"/>
+                <circle cx="46" cy="46" r="1.6" fill="#ffe099"/>
+              </svg>
+            </div>
+            <span>Greenway Market</span>
+          </div>
+          <div class="handset lock" aria-hidden="true">
+            <div class="screen">
+              <img src="/img/budget/lock-screen.webp" alt="" width="900" height="485" loading="lazy">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock"/></svg>
+              <span>Friday, November 20</span>
+              <strong>9:41</strong>
+            </div>
+          </div>
+          <div class="notification">
+            <img src="/img/budget/icon.webp" alt="" loading="lazy" width="46" height="46">
+            <div>
+              <strong>Persue Budget <small>now</small></strong>
+              <div class="alert-text">
+                <span>Heads up, Groceries has <b>$142.50</b> left.</span>
+                <span>Did you spend anything at Greenway Market?</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="round scene-play" aria-label="Pause saved places animation" hidden><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#pause"/></svg></button>
+      </div>
+    </div>
+  </section>
+
   <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
     <div class="wrap">
       <div class="rv">

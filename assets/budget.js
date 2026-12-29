@@ -71,3 +71,17 @@ function heroPreview() {
 
 heroPreview();
 initAssignment({ scene, reduced, playbackButton });
+
+function illustratedScene(selector, description) {
+  const root = document.querySelector(selector);
+  const button = root.querySelector(".scene-play");
+  let paused = false;
+  root.classList.add("enhanced");
+  const suspend = scene(root, () => playbackButton(button, !paused, description));
+  button.addEventListener("click", () => {
+    paused = !paused;
+    suspend(paused);
+  });
+}
+
+illustratedScene(".place-scene", "saved places animation");

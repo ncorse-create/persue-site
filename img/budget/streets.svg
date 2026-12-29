@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="560" viewBox="0 0 600 560">
+  <defs>
+    <pattern id="blocks" width="99" height="90" patternUnits="userSpaceOnUse">
+      <rect width="99" height="90" fill="#f1ecde"/>
+      <path d="M0 0h99v90H0Z" stroke="#fffdfa" stroke-width="12" fill="none"/>
+      <path stroke="#e8e1d3" stroke-linecap="round" stroke-width="9" d="M18 19h12m19 0h32M18 36h31M18 70h17m29 0h19"/>
+    </pattern>
+    <g id="trees">
+      <circle cx="-7" cy="4" r="6" fill="#8dc5a7"/>
+      <circle cx="4" cy="1" r="8" fill="#7cb895"/>
+      <circle cx="4" cy="-2" r="7" fill="#a0cfaa"/>
+    </g>
+  </defs>
+  <rect width="600" height="560" fill="url(#blocks)"/>
+  <g transform="rotate(-11.5 64 346)">
+    <path d="M-130-30H780V690H-130Z" fill="url(#blocks)"/>
+    <path fill="#d2eacb" d="M-142 87H53V236H-142Zm283-136h172V88H141Zm350 151h210v197H491Zm-523 412h181v179H-32Z"/>
+    <path d="M-130 158H710M-130 277H710M-130 346H710M-110 74H680M64-133V477M151-43V414M306-21v518M503-32v593M590-40v731" fill="none" stroke="#fffefa" stroke-width="15"/>
+    <path d="M-80 180h246q68 0 68-77V-50" stroke="#fff" stroke-width="7" fill="none"/>
+    <path d="M-30 12h480M131 0v181M200 187v195M350 272v355M408-70v590" stroke="#fff" stroke-width="7" fill="none"/>
+    <path d="M-130 494 790 251" stroke="#fffefa" stroke-width="27" fill="none"/>
+    <path d="M-130 494 790 251" stroke="#f8dab0" stroke-width="12" fill="none"/>
+    <path d="M232-53c75 99 121 147 255 118s161 55 219 116" fill="none" stroke="#fffefa" stroke-width="21"/>
+    <path d="M215 620c-42-73 25-124 107-126 223-5 250-216 450-206" fill="none" stroke="#d0e7c6" stroke-width="94"/>
+    <path d="M215 620c-42-73 25-124 107-126 223-5 250-216 450-206" fill="none" stroke="#a9d9e4" stroke-width="57"/>
+    <path d="m153 425 236 252m113-433v417" fill="none" stroke="#fff" stroke-width="13"/>
+    <use href="#trees" x="12" y="131"/><use href="#trees" x="35" y="139"/>
+    <use href="#trees" x="171" y="53"/><use href="#trees" x="287" y="28"/>
+    <use href="#trees" x="276" y="44"/><use href="#trees" x="550" y="233"/>
+    <use href="#trees" x="520" y="154"/><use href="#trees" x="540" y="147"/>
+    <use href="#trees" x="132" y="542"/><use href="#trees" x="111" y="553"/>
+  </g>
+</svg>

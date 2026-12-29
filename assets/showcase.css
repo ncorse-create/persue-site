@@ -211,3 +211,123 @@
   @keyframes pop { 0% { scale: .7; } 60% { scale: 1.1; } }
   @keyframes bob { 50% { translate: 0 -4px; } }
 }
+
+/* Saved places. The map is an illustration and requires no location access. */
+.places h2 { max-width: 16ch; }
+.places .location-note { color: var(--muted); font-size: .91rem; margin-top: 18px; line-height: 1.6; }
+.place-info { margin-top: 22px; }
+.places .place-info summary { font-size: 1.03rem; padding-block: 16px; }
+.place-info p:last-child { margin: -12px 0 18px; }
+.place-scene { position: relative; }
+.map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 560;
+  isolation: isolate;
+  border-radius: clamp(22px, 3.5vw, 40px);
+  overflow: hidden;
+  container-type: inline-size;
+  background: #f1ecde;
+}
+.streets, .route { width: 100%; position: absolute; inset: 0; z-index: -1; }
+.streets { opacity: .85; }
+.shop { position: absolute; top: 12%; left: 20.83%; translate: -50%; display: grid; justify-items: center; }
+.shop-pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16cqw;
+  height: 16cqw;
+  border-radius: 50% 50% 50% 14%;
+  background: white;
+  border: 1.1cqw solid #6e4acb;
+  rotate: -45deg;
+  box-shadow: -7px 8px 15px #46346827;
+}
+.shop-pin svg { rotate: 45deg; width: 84%; }
+.shop span {
+  margin-top: 12cqw;
+  font-size: clamp(.66rem, 2.55cqw, 1rem);
+  font-weight: 700;
+  background: #fff;
+  padding: .4em .8em;
+  border-radius: 30px;
+  box-shadow: 0 2px 9px #34235420;
+}
+.map .handset {
+  width: 38.5%;
+  left: auto;
+  right: 10.5%;
+  top: 7%;
+  transform: none;
+  animation: none;
+  padding: 1.37%;
+}
+.lock .screen { text-align: center; color: #fff; padding-top: 13%; isolation: isolate; background: #114447; }
+.lock .screen img, .lock .screen::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.lock .screen img { object-fit: cover; object-position: 79% center; }
+.lock .screen::after { content: ""; background: linear-gradient(#062d3bcb, #073b48a8 32%, transparent 52%, #0a2e4561); }
+.lock .screen::before { content: ""; position: absolute; width: 36%; height: .68%; bottom: 2%; left: 32%; background: white; border-radius: 18px; }
+.lock svg { margin-inline: auto; width: 3cqw; height: 3cqw; }
+.lock span { display: block; margin-top: 1cqw; font-size: 2.4cqw; font-weight: 550; }
+.lock strong { font-size: 11.5cqw; line-height: 1; font-weight: 560; letter-spacing: -.062em; }
+.notification {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .9em;
+  position: absolute;
+  background: #fffffff0;
+  box-shadow: 0 16px 26px -6px #18263b38;
+  border: 1px solid #fff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 1.4em;
+  top: 51%;
+  right: 4%;
+  width: 60%;
+  padding: 1em 1.1em;
+  font-size: clamp(.78rem, 2.78cqw, 1.1rem);
+  letter-spacing: -.015em;
+  line-height: 1.36;
+}
+.notification img { width: 2.85em; border-radius: 24%; }
+.notification strong { display: flex; gap: .4em; justify-content: space-between; align-items: center; margin-bottom: .15em; }
+.notification small { font-size: .78em; color: var(--muted); font-weight: 450; }
+.alert-text { display: grid; }
+.alert-text span { grid-area: 1/1; text-wrap: balance; }
+.alert-text span:last-child { opacity: 0; }
+.alert-text b { color: var(--pine); }
+.scene-play { position: absolute; bottom: 18px; left: 18px; }
+@media (max-width: 510px) {
+  .notification { width: 72%; top: 53%; right: 3%; gap: .65em; }
+  .scene-play { left: 10px; bottom: 10px; width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .place-scene.enhanced .map { --time: 14s; }
+  .enhanced .position-dot { animation: visit var(--time) linear infinite; }
+  .enhanced .shop-pin { animation: found-store var(--time) ease-in-out infinite; }
+  .enhanced .notification { animation: notify var(--time) var(--ease) infinite; }
+  .enhanced .alert-text span:first-child { animation: arrival var(--time) infinite; }
+  .enhanced .alert-text span:last-child { animation: departure var(--time) infinite; }
+  .place-scene:not(.running) .map * { animation-play-state: paused; }
+
+  @keyframes visit {
+    0%, 100% { transform: translate(-135px,282px); }
+    5%, 91% { transform: translate(-40px,238px); }
+    10%, 80% { transform: translate(-61px,135px); }
+    14%, 71% { transform: translate(24px,117px); }
+    19%, 58% { transform: translate(0,0); }
+  }
+  @keyframes found-store {
+    0%, 16%, 25%, 100% { scale: 1; }
+    19% { scale: 1.15; }
+    22% { scale: .97; }
+  }
+  @keyframes notify {
+    0%, 16%, 60%, 68%, 100% { opacity: 0; transform: translateY(-24%) scale(.96); }
+    21%, 57%, 73%, 96% { opacity: 1; transform: none; }
+  }
+  @keyframes arrival { 0%, 62%, 100% { opacity: 1; } 64%, 99% { opacity: 0; } }
+  @keyframes departure { 0%, 62%, 100% { opacity: 0; } 64%, 99% { opacity: 1; } }
+}
